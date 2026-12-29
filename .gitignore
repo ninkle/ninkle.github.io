@@ -6,3 +6,6 @@ __pycache__/
 
 # Stage only the photographs referenced by the public gallery, explicitly.
 /assets/photography/
+
+# Self-host the licensed WOFF2 files outside the public Git history.
+/assets/fonts/

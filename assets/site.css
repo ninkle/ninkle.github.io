@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Acceptera";
+  src: url("fonts/Acceptera-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   --paper: #f8f8f5;
   --ink: #292c29;
