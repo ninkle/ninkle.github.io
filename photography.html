@@ -7,12 +7,15 @@
   <link rel="icon" type="image/png" href="assets/cactus.png?v=water-2">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/gallery.css">
+  <link rel="stylesheet" href="assets/contact-sheet.css">
+  <script src="assets/contact-sheet.js" defer blocking="render"></script>
 </head>
 <body class="photos">
   <main>
     <header class="page-heading">
       <a class="back" href="index.html"><span aria-hidden="true">←</span> Nicole Fitzgerald</a>
       <h1>Photography</h1>
+      <a href="photography.html" class="back" id="return-to-sheets" hidden>Contact sheets</a>
     </header>
     <div class="gallery">
     <!-- gallery:start -->
@@ -824,6 +827,36 @@
     <img id="viewer-image" alt="">
     <p id="viewer-caption" hidden></p>
   </dialog>
-  <script src="assets/photography.js" defer></script>
+  <template id="contact-sheet">
+    <main>
+      <header>
+        <a class="back" href="index.html">← Nicole Fitzgerald</a>
+        <h1>Photography</h1>
+        <nav aria-label="Contact sheets"></nav>
+        <div class="options">
+          <button id="toggle" aria-pressed="true" aria-label="Zoom" title="Toggle zoom (L)">Zoom <span></span></button>
+          <a class="all" href="photography.html?view=all">All photos</a>
+        </div>
+      </header>
+      <section aria-label="Photographic contact sheet">
+        <div class="board"><div class="paper"></div></div>
+        <div class="legend">
+          <span id="name" aria-live="polite"></span>
+          <span class="steps"><button class="prev" aria-label="Previous roll">←</button><button class="next" aria-label="Next roll">→</button></span>
+        </div>
+        <div class="magnifier" aria-hidden="true" hidden><div class="sample" inert></div></div>
+      </section>
+    </main>
+    <dialog aria-label="Photograph viewer">
+      <img alt="">
+      <div class="controls">
+        <span class="roll"></span>
+        <span class="steps"><button class="prev" aria-label="Previous photograph">←</button>
+          <span class="counter" aria-live="polite"></span>
+          <button class="next" aria-label="Next photograph">→</button></span>
+        <button class="close" autofocus>Close</button>
+      </div>
+    </dialog>
+  </template>
 </body>
 </html>
