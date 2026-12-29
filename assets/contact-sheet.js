@@ -81,6 +81,22 @@
     img.draggable = false;
     a.append(img);
     a.draggable = false;
+
+    // Skip frames crossed in passing. A quick press gets a head start on the click.
+    let hoverTimer;
+    function preload() {
+      clearTimeout(hoverTimer);
+      if (!a.isConnected || viewer.open) return;
+      releaseFrames([n]);
+      loadFrame(n, 'low');
+    }
+    a.onpointerenter = (e) => {
+      if (e.pointerType !== 'touch') hoverTimer = setTimeout(preload, 45);
+    };
+    a.onpointerleave = () => clearTimeout(hoverTimer);
+    a.onpointerdown = (e) => {
+      if (e.pointerType !== 'touch' && e.button === 0) preload();
+    };
     return a;
   }
   function hide() {
@@ -109,6 +125,7 @@
     inspect(item.left - box.left + item.width / 2, item.top - box.top + item.height / 2);
   }
   function draw(roll, show = false) {
+    if (!viewer.open) releaseFrames();
     current = (roll + count) % count;
     hide();
     [...$('nav').children].forEach((b, i) => b.setAttribute('aria-pressed', i === current));
