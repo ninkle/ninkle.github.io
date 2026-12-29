@@ -53,22 +53,33 @@
   background:
     radial-gradient(ellipse at 74% 33%,#fffcf9 0%,transparent 71%),
     linear-gradient(103deg,#cfcdc3,#f1f1ef 67%,#e7e6df);
-  box-shadow: clamp(-21px,-1.1vw,-10px) .32vw .65vw -.23vw #594e383d, -1.5vw .48vw 2vw -.52vw #655d4528,
-              -.25vw .18vw .22vw #241f1229, 0 1px 3px #312c2133;
   isolation:isolate;
 }
-#shelf::before {
+/* Only the shadows carry this grain. Its contrast fades with their opacity. */
+#shelf::before, .jacket::before {
   content:"";
   position:absolute;
-  inset:0 0 0 auto;
-  width:.65%;
-  background:linear-gradient(90deg,#a9a699,#fffefa 50%,#bcbbaa);
-  z-index:2;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+}
+@supports (mask-clip:no-clip) {
+  #shelf::before, .jacket::before {
+    mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' stitchTiles='stitch' seed='42'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.3 .03'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mask-size:108px 108px;
+    mask-clip:no-clip;
+  }
+}
+#shelf::before {
+  box-shadow:-2.5cqw 1cqw 4.5cqw -.95cqw #594e383b,
+             -3.7cqw 1.4cqw 8cqw -1.5cqw #655d4529,
+             -.45cqw .32cqw 1.35cqw #322a1d27;
 }
 #shelf::after {
   content:"";
   position:absolute;
   inset:0;
+  background:linear-gradient(90deg,#a9a699,#fffefa 50%,#bcbbaa) right / .65% 100% no-repeat;
   box-shadow:inset 0 1px 1px #827c6b, inset 0 3px 1px #deddd4;
   z-index:8;
   pointer-events:none;
@@ -99,7 +110,7 @@
   height:.74cqw;
   z-index:2;
   background:linear-gradient(#f9f9f3,#dadad6 25%,#f9f8f3 42%,#bdbcb4 63%,#8a877c);
-  box-shadow:0 .28cqw .32cqw #30281442;
+  box-shadow:0 .32cqw .65cqw #3028142e;
 }
 .bay::before {
   content:"";
@@ -108,7 +119,7 @@
   width:.64cqw;
   z-index:2;
   background:linear-gradient(90deg,#99958c,#fffff9 46%,#d2cfc8 75%,#807f76);
-  box-shadow:-.33cqw 0 .52cqw #201b1140, .42cqw 0 .32cqw #31260f1a;
+  box-shadow:-.33cqw 0 .8cqw #201b112b, .42cqw 0 .6cqw #31260f14;
 }
 .book {
   position:absolute;
@@ -119,9 +130,9 @@
   perspective:135cqw;
   outline-offset:2px;
   background:#36312716;
-  box-shadow:-1.65cqw .5cqw 1.8cqw #2a211748,-.54cqw .35cqw .48cqw #30240f4d;
+  box-shadow:-1.45cqw .5cqw 2.6cqw #2a211735,-.44cqw .32cqw .8cqw #30240f38;
 }
-.book.flat { box-shadow:-1.2cqw 1.5cqw 1.6cqw #30240f55,-.3cqw .42cqw .4cqw #20180845; }
+.book.flat { box-shadow:-1.1cqw 1.4cqw 2.45cqw #30240f3b,-.3cqw .42cqw .72cqw #20180831; }
 .book * { pointer-events:none; }
 .volume,.binding,.side,.pages { display:block; position:absolute; inset:0; }
 .volume {
@@ -133,7 +144,7 @@
   overflow:hidden;
   background:var(--cloth);
   border-radius:var(--bend) 13% 5% 7% / 1.1% .8% .6% .45%;
-  box-shadow:-.2cqw .19cqw .23cqw #241e1847;
+  box-shadow:-.2cqw .19cqw .36cqw #241e1834;
   transition:box-shadow .38s, filter .35s;
 }
 .binding svg { position:relative; width:100%; height:100%; display:block; }
@@ -171,13 +182,13 @@
 .book:disabled .binding,.book:disabled .side { filter:saturate(.27) brightness(.79) contrast(.88); }
 .book.out { z-index:3; }
 .book.out .volume { transform:translate(var(--pulled)) scale(1.0714) rotateY(-10deg) rotateX(-4deg); }
-.book.out .binding { box-shadow:-1.1cqw .95cqw 1.25cqw #22180975,-.45cqw .35cqw .4cqw #120e0850; }
+.book.out .binding { box-shadow:-1.1cqw .95cqw 2cqw #2218094c,-.45cqw .35cqw .72cqw #120e0836; }
 .book.inspecting,.book:focus-visible { z-index:6; }
 .book.inspecting .volume,.book:focus-visible .volume {
   transform:translate(var(--lifted)) scale(1.0976) rotateY(-14deg) rotateX(-5deg);
   transition-delay:0s;
 }
-.book.inspecting .binding { box-shadow:-1.9cqw 1.2cqw 1.5cqw #261e1266,-.5cqw .4cqw .4cqw #05050345; }
+.book.inspecting .binding { box-shadow:-1.9cqw 1.2cqw 2.55cqw #261e1248,-.5cqw .4cqw .8cqw #05050332; }
 .book.pinned { outline:1px solid var(--accent); }
 
 /* Reading margin */
@@ -193,9 +204,10 @@
 .jacket {
   position: relative;
   width: fit-content;
-  box-shadow: -2px 3px 7px #28211125,0 1px 2px #32200829;
+  isolation:isolate;
   margin-bottom: clamp(16px, 2.7vh, 32px);
 }
+.jacket::before { box-shadow:-3px 4px 13px -1px #28211129,0 1px 4px #32200820; }
 .jacket img { height: clamp(118px,19vh,205px); width: auto; }
 .journal {
   display: block;
