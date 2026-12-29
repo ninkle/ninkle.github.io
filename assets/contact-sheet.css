@@ -24,7 +24,18 @@ body.contact-sheet {
   margin-top: -0.7em;
 }
 .contact-sheet h1 {
-  margin: 2rem 0 1.55rem;
+  margin: 2rem 0 .85rem;
+}
+.camera-note {
+  max-width: min(13rem, var(--rail) - 2.5rem);
+  margin-bottom: 1.4rem;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.camera-note a {
+  white-space: nowrap;
 }
 .contact-sheet nav {
   display: grid;
@@ -364,6 +375,12 @@ body.contact-sheet {
     margin: 14px 0 10px;
     grid-row: 2;
   }
+  .camera-note {
+    grid-column: 1/-1;
+    grid-row: 3;
+    max-width: 32rem;
+    margin-bottom: .65rem;
+  }
   .options {
     display: flex;
     align-items: center;
@@ -372,7 +389,7 @@ body.contact-sheet {
     grid-row: 2;
   }
   .contact-sheet nav {
-    grid-row: 3;
+    grid-row: 4;
     grid-column: 1/-1;
     display: flex;
     justify-content: space-between;

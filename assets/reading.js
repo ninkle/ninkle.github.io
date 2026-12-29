@@ -1,3 +1,11 @@
+// The local editor embeds the same shelf at /preview. Only rewrite public URLs.
+if (location.protocol === 'https:' && /^\/reading(?:\.html)?$/.test(location.pathname)) {
+  document.querySelector('header .back').href = '/';
+  if (location.pathname === '/reading.html') {
+    history.replaceState(history.state, '', '/reading' + location.search + location.hash);
+  }
+}
+
 // Six shelves of three bays. Measurements use a 108 × 96 bay, in spine widths
 // and heights rather than pixels. Groups share an angle so leaning books touch.
 // Tuple format: reading id, thickness, height, optional jacket colour.
