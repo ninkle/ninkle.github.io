@@ -2,9 +2,6 @@
 (() => {
   if (new URLSearchParams(location.search).get('view') === 'all') {
     document.querySelector('#return-to-sheets').hidden = false;
-    const gridViewer = document.createElement('script');
-    gridViewer.src = 'assets/photography.js';
-    document.head.append(gridViewer);
     return;
   }
   const photos = Array.from(document.querySelectorAll('.gallery .photo-link'), (link) => {
