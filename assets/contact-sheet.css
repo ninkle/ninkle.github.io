@@ -303,12 +303,13 @@ body.contact-sheet {
   transform-origin: 0 0;
 }
 @media (hover: hover) {
-  .enabled .board,
-  .enabled .frame {
+  .enabled .board:has(~ .magnifier:not([hidden])),
+  .enabled .board:has(~ .magnifier:not([hidden])) .frame {
     cursor: none;
   }
 }
 .contact-sheet dialog {
+  width: min(94vw, 125svh);
   border: none;
   padding: 0;
   max-width: none;
@@ -319,8 +320,10 @@ body.contact-sheet {
   background: rgba(248, 248, 245, 0.985);
 }
 .contact-sheet dialog img {
-  max-height: min(82svh, 100svh - 78px);
-  max-width: 94vw;
+  /* Reserve the viewing area before loading, including for portrait frames. */
+  width: 100%;
+  height: min(82svh, 100svh - 78px, 141vw);
+  object-fit: contain;
   cursor: zoom-out;
   margin: auto;
 }
@@ -328,7 +331,10 @@ body.contact-sheet {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   padding: 11px 0 3px;
-  min-width: min(86vw, 500px);
+}
+.controls .counter {
+  min-width: 4.5em;
+  text-align: center;
 }
 .close {
   justify-self: end;

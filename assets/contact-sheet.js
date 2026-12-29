@@ -143,9 +143,26 @@
   function photo(n) {
     index = (n + photos.length) % photos.length;
     const roll = starts.findIndex((s) => s > index) - 1;
-    const img = $('dialog img');
-    img.alt = photos[index].alt;
-    img.src = photos[index].large;
+    const { small, large, alt } = photos[index];
+    const full = new Image();
+    full.alt = alt;
+    full.src = large;
+    const previous = viewer.querySelector('img');
+    if (full.complete && full.naturalWidth) {
+      previous.replaceWith(full);
+    } else {
+      // Show the frame already loaded on the sheet while its full-size copy decodes.
+      const preview = new Image();
+      preview.alt = alt;
+      preview.src = small;
+      previous.replaceWith(preview);
+      full.decode().then(() => {
+        // A later selection will have detached this particular preview.
+        if (viewer.open && preview.isConnected) preview.replaceWith(full);
+      }).catch(() => {
+        // Keep the preview if the larger file is unavailable.
+      });
+    }
     $('.roll').textContent = 'Roll ' + pad(roll + 1);
     $('.counter').textContent =
       pad(index - starts[roll] + 1) + ' / ' + (starts[roll + 1] - starts[roll]);
@@ -219,6 +236,7 @@
     if (e.target === viewer || e.target.tagName === 'IMG') viewer.close();
   };
   viewer.onclose = () => {
+    if (viewer.open) return;
     document.body.style.overflow = '';
     const roll = starts.findIndex((s) => s > index) - 1;
     if (current !== roll) draw(roll);
