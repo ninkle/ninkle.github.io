@@ -99,12 +99,12 @@ p + p { margin-top: 1em; }
   gap: 0 clamp(1.25rem, 2vw, 2rem);
 }
 .contact { margin-top: .75rem; }
-.contact a, .archive a { font-size: calc(1em + 2px); }
+.contact a, .archive a { font-size: calc(1em + 1px); }
 .contact a { padding: .625rem 0 .375rem; }
 .archive a { padding: .375rem 0 .625rem; }
 .contact span { margin-left: .2em; font-size: .85em; color: var(--muted); }
 .bio {
-  font-size: calc(var(--prose-size) + 2px);
+  font-size: calc(var(--prose-size) + 1px);
   line-height: 1.6;
   text-wrap: pretty;
 }
