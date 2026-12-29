@@ -140,32 +140,67 @@
     if (!on) hide();
     else if (paper.children.length) inspectFrame(paper.querySelectorAll('a')[previewFrame]);
   }
-  function photo(n) {
-    index = (n + photos.length) % photos.length;
-    const roll = starts.findIndex((s) => s > index) - 1;
-    const { small, large, alt } = photos[index];
-    const full = new Image();
-    full.alt = alt;
-    full.src = large;
-    const previous = viewer.querySelector('img');
-    if (full.complete && full.naturalWidth) {
-      previous.replaceWith(full);
-    } else {
-      // Show the frame already loaded on the sheet while its full-size copy decodes.
-      const preview = new Image();
-      preview.alt = alt;
-      preview.src = small;
-      previous.replaceWith(preview);
-      full.decode().then(() => {
-        // A later selection will have detached this particular preview.
-        if (viewer.open && preview.isConnected) preview.replaceWith(full);
-      }).catch(() => {
-        // Keep the preview if the larger file is unavailable.
-      });
+  const wrap = (n) => (n + photos.length) % photos.length;
+  const fullSize = new Map();
+
+  function loadFrame(i, priority) {
+    let image = fullSize.get(i);
+    if (!image || (image.complete && !image.naturalWidth)) {
+      image = new Image();
+      image.alt = photos[i].alt;
+      image.fetchPriority = priority;
+      image.src = photos[i].large;
+      fullSize.set(i, image);
+      // Warm the decoded image as well as the HTTP cache.
+      if (priority === 'low') image.decode().catch(() => {});
+    } else if (priority === 'high') {
+      image.fetchPriority = 'high';
     }
+    return image;
+  }
+
+  function releaseFrames(keep = []) {
+    for (const [i, image] of fullSize) {
+      if (keep.includes(i)) continue;
+      if (!image.complete) image.removeAttribute('src');
+      fullSize.delete(i);
+    }
+  }
+
+  function showFrame(i, image) {
+    const roll = starts.findIndex((s) => s > i) - 1;
+    viewer.querySelector('img').replaceWith(image);
     $('.roll').textContent = 'Roll ' + pad(roll + 1);
-    $('.counter').textContent =
-      pad(index - starts[roll] + 1) + ' / ' + (starts[roll + 1] - starts[roll]);
+    $('.counter').textContent = pad(i - starts[roll] + 1) + ' / ' + (starts[roll + 1] - starts[roll]);
+  }
+
+  function photo(n) {
+    const i = wrap(n);
+    index = i;
+    const neighbors = [wrap(i - 1), wrap(i + 1)];
+    releaseFrames([i, ...neighbors]);
+    const full = loadFrame(i, 'high');
+    for (const neighbor of neighbors) loadFrame(neighbor, 'low');
+
+    if (full.complete && full.naturalWidth) {
+      showFrame(i, full);
+      return;
+    }
+
+    function showPreview() {
+      const preview = new Image();
+      preview.alt = photos[i].alt;
+      preview.src = photos[i].small;
+      showFrame(i, preview);
+    }
+    // On a fast sequence of clicks, keep the last sharp frame and its counter
+    // together until the requested image is ready. Only preview on first open or error.
+    if (!viewer.open) showPreview();
+    const selected = () => viewer.open && index === i && fullSize.get(i) === full;
+    full.decode().then(
+      () => { if (selected()) showFrame(i, full); },
+      () => { if (selected()) showPreview(); },
+    );
   }
   function step(dir) {
     if (viewer.open) photo(index + dir);
@@ -237,6 +272,7 @@
   };
   viewer.onclose = () => {
     if (viewer.open) return;
+    releaseFrames();
     document.body.style.overflow = '';
     const roll = starts.findIndex((s) => s > index) - 1;
     if (current !== roll) draw(roll);
