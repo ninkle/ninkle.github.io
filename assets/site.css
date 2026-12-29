@@ -65,7 +65,7 @@ p + p { margin-top: 1em; }
   }
 }
 
-/* Keep the biography and reading excerpts at the same size. */
+/* Shared base size for the biography and reading excerpts. */
 @media (max-width: 600px), (max-width: 840px) and (hover: none) {
   :root { --prose-size: calc(15px - var(--type-reduction)); }
 }
@@ -103,7 +103,7 @@ p + p { margin-top: 1em; }
 .archive a { padding: .375rem 0 .625rem; }
 .contact span { margin-left: .2em; font-size: .85em; color: var(--muted); }
 .bio {
-  font-size: var(--prose-size);
+  font-size: calc(var(--prose-size) + 1px);
   line-height: 1.6;
   text-wrap: pretty;
 }
