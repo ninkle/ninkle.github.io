@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading · Nicole Fitzgerald</title>
+  <link rel="icon" type="image/png" href="assets/cactus.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/reading.css">
+  <script src="assets/reading.js" defer></script>
+</head>
+<body class="library">
+  <main>
+    <header>
+      <a class="back" href="index.html">← Nicole Fitzgerald</a>
+      <h1>Reading</h1>
+      <nav aria-label="Filter by reading year"></nav>
+      <button id="mode" hidden>By author</button>
+    </header>
+    <section id="shelf" aria-label="Bookshelf" hidden></section>
+    <section id="authors" aria-label="Books by author" hidden></section>
+    <aside id="details" aria-label="Book details" hidden>
+      <button class="close" aria-label="Close details">×</button>
+      <div class="description">
+        <div class="jacket"></div>
+        <div class="byline" aria-live="polite">
+          <h2><a id="title"></a></h2>
+          <p id="author"></p>
+        </div>
+      </div>
+      <div class="browse">
+        <button aria-label="Previous book">←</button>
+        <span id="position"></span>
+        <button aria-label="Next book">→</button>
+      </div>
+      <div id="passage" tabindex="0" aria-label="Saved passage"></div>
+    </aside>
+    <ol id="catalog" aria-label="Reading list">
+      <li data-id="104" data-year="2026" data-cover="104" data-color="#fcfaf6" data-pages="224" data-aspect="0.652" data-ink="#171614">
+        <a href="https://www.goodreads.com/book/show/211365818-on-photography">On Photography</a>
+        <span>Susan Sontag</span>
+        <blockquote>
+          <p>The camera makes reality atomic, manageable, and opaque. It is a view of the world which denies interconnectedness, continuity, but which confers on each moment the character of a mystery. Any photograph has multiple meanings; indeed, to see something in the form of a photograph is to encounter a potential object of fascination. The ultimate wisdom of the photographic image is to say: &quot;There is the surface. Now think - or rather, feel, intuit - what is beyond it, what the reality must be like if it looks this way&quot;. Photographs, which cannot themselves explain anything, are inexhaustible invitations to deduction, speculation, and fantasy.</p>
+        </blockquote>
+      </li>
+      <li data-id="98" data-year="2025" data-cover="98" data-color="#29292a">
+        <a href="https://www.goodreads.com/book/show/16570.This_Craft_of_Verse">This Craft of Verse</a>
+        <span>Jorge Luis Borges</span>
+      </li>
+      <li data-id="99" data-year="2025" data-cover="99" data-color="#e8dcd3">
+        <a href="https://www.goodreads.com/book/show/25815.The_Rings_of_Saturn">The Rings of Saturn</a>
+        <span>W. G. Sebald</span>
+      </li>
+      <li data-id="100" data-year="2025" data-cover="100" data-color="#7c896d">
+        <a href="https://www.goodreads.com/book/show/2116294.My_First_Summer_in_the_Sierra">My First Summer in the Sierra</a>
+        <span>John Muir</span>
+      </li>
+      <li data-id="101" data-year="2025" data-cover="101" data-color="#b5ac8c">
+        <a href="https://www.goodreads.com/book/show/1270601.Duino_Elegies">Duino Elegies</a>
+        <span>Rainer Maria Rilke</span>
+      </li>
+      <li data-id="102" data-year="2025" data-cover="48" data-color="#eee7d8">
+        <a href="https://www.goodreads.com/book/show/21531997-the-nonexistent-knight">The Nonexistent Knight</a>
+        <span>Italo Calvino</span>
+      </li>
+      <li data-id="103" data-year="2025" data-cover="103" data-color="#d5b548">
+        <a href="https://www.goodreads.com/book/show/60106">Mr. Palomar</a>
+        <span>Italo Calvino</span>
+      </li>
+      <li data-id="90" data-year="2024" data-cover="90" data-color="#edd8bd">
+        <a href="https://www.goodreads.com/book/show/184955414-wrong-norma">Wrong Norma</a>
+        <span>Anne Carson</span>
+      </li>
+      <li data-id="91" data-year="2024" data-cover="91" data-color="#7a8d94">
+        <a href="https://www.goodreads.com/book/show/23365266-moods">Moods</a>
+        <span>Yoel Hoffmann</span>
+      </li>
+      <li data-id="92" data-year="2024" data-cover="92" data-color="#4168a0">
+        <a href="https://www.goodreads.com/book/show/194740.The_Setting_Sun">The Setting Sun</a>
+        <span>Osamu Dazai</span>
+      </li>
+      <li data-id="93" data-year="2024" data-cover="93" data-color="#e6e5dc">
+        <a href="https://www.goodreads.com/book/show/75615792-the-plotinus">The Plotinus</a>
+        <span>Rikki Ducornet</span>
+      </li>
+      <li data-id="94" data-year="2024" data-cover="94" data-color="#eae2d6">
+        <a href="https://www.goodreads.com/book/show/197887976-when-you-see-my-mother-ask-her-to-dance">When You See My Mother, Ask Her to Dance</a>
+        <span>Joan Baez</span>
+      </li>
+      <li data-id="95" data-year="2024" data-cover="61" data-color="#373335">
+        <a href="https://www.goodreads.com/book/show/53424">All Fires the Fire</a>
+        <span>Julio Cortázar</span>
+      </li>
+      <li data-id="96" data-year="2024" data-cover="81" data-color="#6a4141">
+        <a href="https://www.goodreads.com/book/show/160587784-the-odyssey">The Odyssey</a>
+        <span>Homer</span>
+      </li>
+      <li data-id="97" data-year="2024" data-cover="97" data-color="#b3ae91">
+        <a href="https://eloisesweetman.com/curatorial-feelings/">Curatorial Feelings</a>
+        <span>Eloise Sweetman</span>
+      </li>
+      <li data-id="79" data-year="2023" data-cover="79" data-color="#434b58">
+        <a href="https://www.goodreads.com/book/show/38582079-once-and-forever">Once and Forever: The Tales of Kenji Miyazawa</a>
+        <span>Kenji Miyazawa (translated by John Bester)</span>
+        <blockquote>
+          <p>“The earthgod went outside again, feeling rather strange, with his mouth all slack and crooked. Then he tried putting a hand inside the pocket of the fox's raincoat as he lay there limp and lifeless. The pocket contained two brown burrs, the kind foxes comb their fur with. From the earthgod's mouth came the most extraordinary sound, and he burst into tears.</p>
+          <p>The tear fell like rain on the fox, and the fox lay there dead, with his head lolling limper and limper and the faintest of smiles on his face."</p>
+        </blockquote>
+      </li>
+      <li data-id="80" data-year="2023" data-cover="80" data-color="#25463c">
+        <a href="https://www.goodreads.com/book/show/8131775-ulysses">Ulysses</a>
+        <span>James Joyce</span>
+        <blockquote>
+          <p>“If Socrates leaves his house today he will find the sage seated on his doorstep. If Judas go forth tonight it is to Judas his steps will tend. Every life is many days, day after day. We walk through ourselves, meeting robbers, ghosts, giants, old men, young men, wives, widows, brothers-in-law. But always meeting ourselves.”</p>
+        </blockquote>
+      </li>
+      <li data-id="81" data-year="2023" data-cover="81" data-color="#81504a">
+        <a href="https://www.goodreads.com/book/show/160587784-the-odyssey?ref=nav_sb_ss_3_16">The Odyssey</a>
+        <span>Homer (Translated by Robert Fitzgerald)</span>
+        <blockquote>
+          <p>“Sing in me, Muse, and through me tell the story <br> of that man skilled in all ways of contending, <br> the wanderer, harried for years on end, <br> after he plundered the stronghold <br> on the proud height of Troy.”</p>
+        </blockquote>
+      </li>
+      <li data-id="82" data-year="2023" data-cover="82" data-color="#efeadf">
+        <a href="https://www.goodreads.com/book/show/10838202-fanged-noumena?from_search=true&amp;from_srp=true&amp;qid=X7feyeTrmq&amp;rank=1">Fanged Noumena</a>
+        <span>Nick Land</span>
+        <blockquote>
+          <p>"Irrational surplus, or the ineliminable and beautiful danger of unconscious creative energy: <i>nature with fangs</i>. How do we hold on to this thought? It is perpetually threatened by collapse; by a reversion to a depressive philosophy of work, whether theological or humanistic.</p>
+          <p>The three great strands of post-Kantian exploration - marked by the names Hegel, Schelling, and Schopenhauer - are constantly tempted by the prospect of a reduction to forgotten or implicit labour; to the agency of God, spirit, or man, to anything that would return this ruthless artistic force of the generative unconscious to design, intention, project, teleology. Kant's word 'genius' is the immensely difficult and confused but emphatic resistance to such reductions; the thought of an utterly impersonal creativity that is historically registered as the radical discontinuity of the example, of irresponsible legislation, as 'order' without anyone giving the orders."</p>
+        </blockquote>
+      </li>
+      <li data-id="83" data-year="2023" data-cover="83" data-color="#8a9b86">
+        <a href="https://www.goodreads.com/book/show/1536051.Le_Jeu_des_perles_de_verre?ref=nav_sb_ss_1_15">Le Jeu des perles de verre</a>
+        <span>Hermann Hesse</span>
+        <blockquote>
+          <p>“Il inventa pour le Jeu des Perles de Verre les principes d’un langage nouveau, d’une langue faite de signes et de formules, dans laquelle les mathématiques et la musique eurent une part égale, où il devint possible d’associer les formules astronomiques et musicales, et de réduire en somme à un dénominateur commun les mathématiques et la musique."</p>
+        </blockquote>
+      </li>
+      <li data-id="84" data-year="2023" data-cover="84" data-color="#221f22">
+        <a href="https://www.goodreads.com/book/show/415.Gravity_s_Rainbow?ref=nav_sb_ss_1_17">Gravity&#x27;s Rainbow</a>
+        <span>Thomas Pynchon</span>
+        <blockquote>
+          <p>“But it is a curve each of them feels, unmistakably. It is the parabola. They must have guessed, once or twice—guessed and refused to believe—that everything, always, collectively, had been moving toward that purified shape latent in the sky, that shape of no surprise, no second chances, no return. Yet they do move forever under it, reserved for its own black-and-white bad news certainly as if it were the Rainbow, and they its children. . . ”</p>
+        </blockquote>
+      </li>
+      <li data-id="85" data-year="2023" data-cover="85" data-color="#253346">
+        <a href="https://www.goodreads.com/book/show/406618.Journey_Into_Russia">Journey into Russia</a>
+        <span>Laurens van der Post</span>
+        <blockquote>
+          <p>“I landed on the international airport at Sheremetevo some twenty miles from Moscow just before sundown. The air was surprisingly warm, the light like olive oil laying a gloss on the slender pines and birches of the woods that still crowd in on the capital. The calm was immense and not a shiver of air stirred the frail branches. Beyond the trees rose neither mountains, hills, mounds, nor even towers. On such level earth in so level an evening the sky achieved its fullness of space and height. And that, too, was very Russian.”</p>
+        </blockquote>
+      </li>
+      <li data-id="86" data-year="2023" data-cover="76" data-color="#f0ecdf">
+        <a href="https://www.goodreads.com/book/show/319790.Exercises_in_Style">Exercises in Style</a>
+        <span>Raymond Queneau</span>
+        <blockquote>
+          <p>"In the centre of the day, tossed among the shoal of travelling sardines in a coleopter with a big white carapace, a chicken with a long, featherless neck suddenly harangued one, a peace-abiding one, of their number, and its parlance, most with protest, was unfolded upon the airs. Then, attracted by a void, the fledgling precipated itself thereunto.</p>
+          <p>In a bleak, urban desert, I saw it again that self-same day, drinking the cup of humiliation offered by a lowly button."</p>
+        </blockquote>
+      </li>
+      <li data-id="87" data-year="2023" data-cover="87" data-color="#96402a">
+        <a href="https://www.goodreads.com/book/show/59151.Chess_Story">Chess Story</a>
+        <span>Stefan Zweig</span>
+        <blockquote>
+          <p>"The more one limits oneself, the closer one is to the infinite; these people, as unworldly as they seem, burrow like termites into their own particular material to construct, in miniature, a strange and utterly individual image of the world."</p>
+        </blockquote>
+      </li>
+      <li data-id="88" data-year="2023" data-cover="32" data-color="#ebd8b1">
+        <a href="https://www.goodreads.com/book/show/9812.Six_Memos_for_the_Next_Millennium?from_search=true&amp;from_srp=true&amp;qid=uv9BK817Bh&amp;rank=1">Six Memos for the Next Millennium</a>
+        <span>Italo Calvino</span>
+        <blockquote>
+          <p>"At certain moments I felt that the entire world was turning into stone: a slow petrification, more or less advanced depending on people and places but one that spared no aspect of life. It was as if no one cold escape the inexorable stare of Medusa. The only hero able to cut off Medusa's head is Perseus, who flied with winged sandal; Perseus who does not turn his gaze upon the face of the Gorgon but only upon her image reflected in his bronze shield...On the relationship between Perseus and Medusa, we can learn something more from Ovid's <i>Metamorphoses</i>:</p>
+          <p>"So that the rough sand should not harm the snake-haired head, he makes the ground soft with a bed of leaves, and on top of that he strews little branches of plants born under water, and on this he places Medusa's head, face down."</p>
+          <p>I think that lightness of which Perseus is the hero, could not be better represented than by this gesture of refreshing courtesy toward a being so monstrous and terrifying and yet at the same time somehow fragile and perishable.</p>
+          <p>But the most unexpected thing is the miracle that follows: when they touch Medusa, the little marine plants turn into coral and the nymphs, in order to have coral for adornments, rush to bring sprigs and seaweed to the terrible head."</p>
+        </blockquote>
+      </li>
+      <li data-id="89" data-year="2023" data-cover="19" data-color="#f9f6e6">
+        <a href="https://www.goodreads.com/book/show/9809.Invisible_Cities">Invisible Cities</a>
+        <span>Italo Calvino</span>
+        <blockquote>
+          <p>"The Great Khan owns an atlas in which are gathered the maps of all the cities: those whose walls rest on solid foundations, those which fell in ruins and were swallowed up by the sand, those that will exist one day and in whose place now only hares' holes gape...The atlas has these qualities: it reveals the form of cities that do not yet have a form or a name. There is the city in the shape of Amsterdam, a semicircle facing north, with concentric canals - the princes' the emperor's, the nobles'; there is a city in the shape of York, set among the high moors, bristling with towers; there is the city in the shape of New Amsterdam known also as New York, crammed with towers of glass and steel on an oblong island between two rivers, with streets like deep canals, all of them straight, except Broadway.</p>
+          <p>The catalogue of forms is endless: until every shape has found its city, new cities will continue to be born. When the forms exhause their variety and come apart, the end of cities begins. In the last pages of the atlas there is an outpouring of networks without beginning or end, cities in the shape of Los Angeles, in the shape of Kyoto-Osaka, without shape."</p>
+        </blockquote>
+      </li>
+      <li data-id="59" data-year="2022" data-cover="59" data-color="#e4a838">
+        <a href="https://www.goodreads.com/book/show/18816.Problems_of_Dostoevsky_s_Poetics">Problems of Dostoevsky’s Poetics</a>
+        <span>Mikhail Bakhtin</span>
+        <blockquote>
+          <p>“A plurality of independent and unmerged voices and consciousnesses, a genuine polyphony of fully valid voices is in fact the chief characteristic of Dostoevsky's novels. What unfolds in his works is not a multitude of characters and fates in a single objective world, illuminated by a single authorial consciousness; rather a plurality of consciousnesses, with equal rights and each with its own world, combine but are not merged in the unity of the event. Dostoevksy's major heroes are, by the very nature of his creative design, not only objects of authorial discourse but also subjects of their own directly signifying discourse.”</p>
+        </blockquote>
+      </li>
+      <li data-id="60" data-year="2022" data-cover="48" data-color="#ede9d9">
+        <a href="https://www.goodreads.com/book/show/19637099-the-nonexistent-knight?from_search=true&amp;from_srp=true&amp;qid=xFmJwKqLdz&amp;rank=2">The Non-Existent Knight</a>
+        <span>Italo Calvino</span>
+        <blockquote>
+          <p>“It was the hour in which objects lose the consistency of shadow that accompanies them during the night and gradually reacquire colors, but seem to cross meanwhile an uncertain limbo, faintly touched, just breathed on by light; the hour in which one is least certain of the world's existence.”</p>
+        </blockquote>
+      </li>
+      <li data-id="61" data-year="2022" data-cover="61" data-color="#403332">
+        <a href="https://www.goodreads.com/book/show/53424.All_Fires_the_Fire?from_search=true&amp;from_srp=true&amp;qid=IVWVZvo7se&amp;rank=1">All Fires the Fire</a>
+        <span>Julio Cortázar</span>
+        <blockquote>
+          <p>“He clung absurdly to the idea that at nine-thirty the food would be distributed and the sick would have to be visited, the situation would have to be examined with Taunus and the farmer in the Ariane; then it would be night, Dauphine sneaking into his car, stars or clouds, life. Yes, it had to be like that. All that couldn't have ended forever. Maybe the soldier would get some water, which had been scarce the last few hours; at any rate, you could always count on Porsche, as long as you paid his price. And on the car's antenna the red-cross flag waved madly, and you moved at fifty-five miles an hour toward the lights that kept growing, not knowing why all this hurry, why this mad race in the night among unknown cars, where no one knew anything about the others, where everyone looked straight ahead, only ahead.”</p>
+        </blockquote>
+      </li>
+      <li data-id="62" data-year="2022" data-cover="62" data-color="#79544a">
+        <a href="https://www.goodreads.com/book/show/46201.The_Selected_Poetry_of_Rainer_Maria_Rilke?ref=nav_sb_ss_1_12">The Selected Poetry of Rainer Maria Rilke</a>
+        <span>Rainer Maria Rilke</span>
+        <blockquote>
+          <p>"A ghost, though invisible, still is like a place your sight can knock on, echoing; but here within this thick black pelt, your strongest gaze will be absorbed and utterly disappear:</p>
+          <p>just as a raving madman, when nothing else can ease him, charges into his dark night howling, pounds on the padded wall, and feels the rage being taken in and pacified.</p>
+          <p>She seems to hide all looks that have ever fallen into her, so that, like an audience, she can look them over, menacing and sullen, and curl to sleep with them. But all at once</p>
+          <p>as if awakened, she turns her face to yours; and with a shock, you see yourself, tiny, inside the golden amber of her eyeballs suspended, like a prehistoric fly."</p>
+        </blockquote>
+      </li>
+      <li data-id="63" data-year="2022" data-cover="63" data-color="#dce2e4">
+        <a href="https://www.goodreads.com/book/show/56920684-the-anomaly?ref=nav_sb_ss_1_7">The Anomaly</a>
+        <span>Hervé Le Tellier</span>
+        <blockquote>
+          <p>"It’s so disturbing: neither André is the one in the mirror. Nothing is familiar anymore, the inverted features make this other André a stranger, hostile."</p>
+        </blockquote>
+      </li>
+      <li data-id="64" data-year="2022" data-cover="64" data-color="#c4cdcd">
+        <a href="https://www.goodreads.com/book/show/31142901-being-aware-of-being-aware?ref=nav_sb_ss_1_21">Being Aware of Being Aware</a>
+        <span>Rupert Spira</span>
+        <blockquote>
+          <p>"In this giving up or turning around, we cease being obsessed with our suffering and become interested in the nature of the one who suffers. We turn away from the objects of experience and investigate the nature of the one who experiences."</p>
+        </blockquote>
+      </li>
+      <li data-id="65" data-year="2022" data-cover="65" data-color="#71a78f">
+        <a href="https://www.goodreads.com/book/show/44788820-savage-gods">Savage Gods</a>
+        <span>Paul Kingsnorth</span>
+        <blockquote>
+          <p>“The position I had painfully staked out in the world began to fragment. I began to fragment. I am still fragmenting, I think. Sometimes it scares me, sometimes it excites me. You have to come apart to be put back together in a different shape. You have to be reformed, or you rust up, and all your parts stop moving."</p>
+        </blockquote>
+      </li>
+      <li data-id="66" data-year="2022" data-cover="66" data-color="#718b96">
+        <a href="https://www.goodreads.com/book/show/54650835-postcapitalist-desire?ref=nav_sb_ss_1_18">Postcapitalist Desire</a>
+        <span>Mark Fisher</span>
+        <blockquote>
+          <p>“So that basic question — the question behind a lot of the debates surrounding accelerationism — is postcapitalism imaginable? Is it possible to retain some of the libidinal, technological infrastructure of capital and move beyond capital? Those are the debates that have shaped my thinking over the last few years — probably one of the most important debates to shape my thinking — and therefore also shape the structure of the course.”</p>
+        </blockquote>
+      </li>
+      <li data-id="67" data-year="2022" data-cover="67" data-color="#857d69">
+        <a href="https://www.goodreads.com/book/show/56760361-stranger-to-the-moon">Stranger to the Moon</a>
+        <span>Evelio Rosero</span>
+        <blockquote>
+          <p>“If I could retrace my steps, I would discover that I was never born, that I've been here since before forever, that I was the first of the first of the first, and also the last. So I shall be ready to laugh victoriously at the world, but my death will remind me that as well as eternal, I am also dead and will suffer for an instant the tranquility of finding myself dying.”</p>
+        </blockquote>
+      </li>
+      <li data-id="68" data-year="2022" data-cover="68" data-color="#364d89">
+        <a href="https://www.goodreads.com/book/show/9592.Mother_Night?from_search=true&amp;from_srp=true&amp;qid=4ei4IMRVNZ&amp;rank=1">Mother Night</a>
+        <span>Kurt Vonnegut</span>
+        <blockquote>
+          <p>"Hence the cuckoo clock in Hell - keeping perfect time for eight minutes and twenty-three seconds, jumping ahead fourteen minutes, keeping perfect time for six seconds, jumping ahead two seconds, keeping perfect time for two hours and one second, then jumping ahead a year. The missing teeth, of course, are simple, obvious truths, truths available and comprehensible even to ten-year-olds, in most cases. The wilful filling off a gear teeth, the wilful doing without certain obvious pieces of information -</p>
+          <p>That was how a household as contradictory as one composed of Jones, Father Keeley, Vice-Bundesfuehrer Krapptauer, and the Black Fuehrer could exist in relative harmony -</p>
+          <p>That was how my father-in-law could contain in one mind an indifference toward slave women and love for a a blue vase -</p>
+          <p>That was how Rudolf Hess, Commandant of Auschwitz, could alternate over the loudspeakers of Auschwitz great music and calls for corpse-carriers -</p>
+          <p>That was how Nazi Germany sense no important difference between civilization and hydrophobia -</p>
+          <p>That is the closest I can come to explaining the legions, the nations of lunatics I've seen in my time."</p>
+        </blockquote>
+      </li>
+      <li data-id="69" data-year="2022" data-cover="69" data-color="#87524b">
+        <a href="https://www.goodreads.com/book/show/1529226.The_Koan?from_search=true&amp;from_srp=true&amp;qid=1yypEc48Da&amp;rank=1">The Koan: Texts and Contexts in Zen Buddhism</a>
+        <span>Edited by Steven Heine and Dale S. Wright</span>
+        <blockquote>
+          <p>“The koan is not merely a static entity, something with a fixed self-nature to be apprehended. If anything, it is an activity, the activity of seeking to understand the koan which uses the monk and his mind as its arena. The koan is both an object of consciousness and the subjective activity of consciousness seeking to understand the koan.”</p>
+        </blockquote>
+      </li>
+      <li data-id="70" data-year="2022" data-cover="70" data-color="#d8bf8b">
+        <a href="https://www.goodreads.com/book/show/62069739-when-we-cease-to-understand-the-world">When We Cease to Understand the World</a>
+        <span>Benjamin Labatut</span>
+        <blockquote>
+          <p>“With time, the planets would escape from their orbits, the gaseous giants would engulf their neighbours, and Earth itself would be expelled from the solar system to roam, like a wandering star, until the end of time, unless the form of space were not planar.”</p>
+        </blockquote>
+      </li>
+      <li data-id="71" data-year="2022" data-cover="71" data-color="#f0ece1">
+        <a href="https://www.goodreads.com/book/show/31277759-the-world-ending-fire">The World-Ending Fire: The Essential Wendell Berry</a>
+        <span>Wendell Berry</span>
+        <blockquote>
+          <p>“And every day I am confronted by the question of what inheritance I will leave. What do I have that I am using up? For it has been our history that each generation in this place has been less welcome to it than the last. There has been less here for them. At each arrival there has been less fertility in the soil, and a larger inheritance of destructive precedent and shameful history.”"</p>
+        </blockquote>
+      </li>
+      <li data-id="72" data-year="2022" data-cover="72" data-color="#485742">
+        <a href="https://www.goodreads.com/book/show/54785558-second-place">Second Place</a>
+        <span>Rachel Cusk</span>
+        <blockquote>
+          <p>“There's a certain point in life at which you realise it's no longer interesting that time goes forward – or rather, that its forward-going-ness has been the central plank of life's illusion, and that while you were waiting to see what was going to happen next, you were steadily being robbed of all you had. Language is the only thing capable of stopping the flow of time, because it exists in time, is made of time, yet it is eternal – or can be.”</p>
+        </blockquote>
+      </li>
+      <li data-id="73" data-year="2022" data-cover="19" data-color="#f7f1df">
+        <a href="https://www.goodreads.com/book/show/9809.Invisible_Cities">Invisible Cities</a>
+        <span>Italo Calvino</span>
+        <blockquote>
+          <p>“And yet I have constructed in my mind a model city from which all possible cities can be deduced,” Kublai said. “It contains everything corresponding to the norm. Since the cities that exist diverge in varying degree from the norm, I need only foresee the exceptions to the norm and calculate the most probable combinations.” “I have also thought of a model city from which I deduce all the others,” Marco answered. “It is a city made only of exceptions, exclusions, incongruities, contradictions. If such a city is the most improbable, by reducing the number of abnormal elements, we increase the probability that the city really exists. So I have only to subtract exceptions from my model, and in whatever direction I proceed, I will arrive at one of the cities which, always as an exception, exist. But I cannot force my operation beyond a certain limit: I would achieve cities too probable to be real."</p>
+        </blockquote>
+      </li>
+      <li data-id="74" data-year="2022" data-cover="74" data-color="#9fcfc8">
+        <a href="https://www.goodreads.com/book/show/36436067-the-end">The End</a>
+        <span>Samuel Beckett</span>
+        <blockquote>
+          <p>"The sea, the sky, and mountains, and the islands closed in and crushed me in a mighty systole, then scattered to the uttermost confines of space. The memory came faint and cold of the story I might have told, a story in the likeness of my life, I mean without the courage to end or the strength to go on."</p>
+        </blockquote>
+      </li>
+      <li data-id="75" data-year="2022" data-cover="75" data-color="#dcd3ce">
+        <a href="https://www.goodreads.com/book/show/6441338-the-transparency-of-things/">The Transparency of Things</a>
+        <span>Rupert Spira</span>
+        <blockquote>
+          <p>"Through its reasoning powers the mind is brought to its own limit and, as a result, the edifice of mind collapses. This is the experience of understanding, the timeless moment in which consciousness is revealed to itself. Consciousness perceives itself. It knows itself, knowingly.</p>
+        </blockquote>
+      </li>
+      <li data-id="76" data-year="2022" data-cover="76" data-color="#f3f2ee">
+        <a href="https://www.goodreads.com/book/show/319790.Exercises_in_Style">Exercises in Style</a>
+        <span>Raymond Queneau</span>
+        <blockquote>
+          <p>“In <i>les Exercises de Style</i>, I started from a real incident, and in the first place I told it 12 times in different ways. Then a year later I did another 12, and finally there were 99. People have tried to see it as an attempt to demolish literature - that was not at all my intention. In any case, my intention was merely to produce some exercises; the finished product may possibly act as a kind of rust-remover to literature, help to rid it of someof its scabs. If I have been able to contribute a little to this, then I am very proud, especially if I have done it without boring the reader too much."</p>
+        </blockquote>
+      </li>
+      <li data-id="77" data-year="2022" data-cover="77" data-color="#f1e4da">
+        <a href="https://www.goodreads.com/book/show/58887456-the-undercurrents">The Undercurrents: A Story of Berlin</a>
+        <span>Kirsty Bell</span>
+      </li>
+      <li data-id="78" data-year="2022" data-cover="78" data-color="#474145">
+        <a href="https://www.publishersweekly.com/9781885030573">Readymade Bodhisattva: The Kaya Anthology of South Korean Science Fiction</a>
+        <span>Edited by Sunyoung Park and Sang Joon Park</span>
+      </li>
+      <li data-id="36" data-year="2021" data-cover="36" data-color="#9a9da3">
+        <a href="https://books.google.com/books?id=ysknzAEACAAJ">The Terraforming</a>
+        <span>Benjamin Bratton</span>
+        <blockquote>
+          <p>“What kind of urbanism will the program propose? An urbanism that is pro-planning, pro-artificial, anti-collapse, pro-universalist, anti-anti-totality, pro-materialist, anti-anti-leviathan, anti-mythology, and pro-egalitarian distribution. It starts with a different set of assumptions: the planet is artificially sentient; climate collapse mitigation and pervasive automation can converge; the concept of “climate change” is an epistemological accomplishment of planetary-scale computation; automation is a general principle by which ecosystems work; necessary fundamental shifts in geotechnology are likely to precede necessary fundamental shifts in geo-politics; “surveillance” of carbon flows is a good thing; energy infrastructures based on long-term waste cycles are desirable; the ecological cost of “culture” is greater than that of science; planetarity requires philosophy in and of outer space; speculative design must focus on what is so deeply functional as to be unlikely; and that, finally, the future becomes something to be prevented as much as achieved.”</p>
+        </blockquote>
+      </li>
+      <li data-id="37" data-year="2021" data-cover="37" data-color="#28272a">
+        <a href="https://www.wiley.com/en-us/Xenofeminism-p-9781509520626">Xenofeminism</a>
+        <span>Helen Hester</span>
+        <blockquote>
+          <p>“In other words, science and technology enable a particular set of conscious interventions within the so-called ‘natural’ world. Such interventions have the potential to extend human freedom – for example, by furthering reproductive autonomy and allowing us to exert control (however contingent, contested, and constrained) over what happens to our own bodies. Nature is understood here not as an essentializing underpinning for embodiment or ecology, but as a technologized space of conflict that fundamentally shapes lived experiences.”</p>
+        </blockquote>
+      </li>
+      <li data-id="38" data-year="2021" data-cover="38" data-color="#c54c3a">
+        <a href="https://www.goodreads.com/book/show/40881621-the-book-of-disquiet">The Book of Disquiet</a>
+        <span>Fernando Pessoa</span>
+        <blockquote>
+          <p>“I have cultivated several personalities within myself. I constantly cultivate personalities. Each of my dreams, immediately after I dream it, is incarnated into another person, who then goes on to dream it, and I stop. To create, I destroyed myself; I made myself external to such a degree within myself that within myself I do not exist except in an external fashion. I am the living setting in which several actors make entrances, putting on several different plays.”</p>
+        </blockquote>
+      </li>
+      <li data-id="39" data-year="2021" data-cover="39" data-color="#c39fa3">
+        <a href="https://www.goodreads.com/book/show/94486.The_Invention_of_Morel">The Invention of Morel</a>
+        <span>Adolfo Bioy Casares</span>
+        <blockquote>
+          <p>“I thought I had made this discovery: that there are unexpected, constant repetitions in our behavior. The right combination of circumstances had enabled me to observe them. One seldom has the chance to be a clandestine witness of several talks between the same people. But scenes are repeated in life, just as they are in the theatre.”</p>
+        </blockquote>
+      </li>
+      <li data-id="40" data-year="2021" data-cover="40" data-color="#f7efe3">
+        <a href="https://mitpress.mit.edu/books/accelerate">#Accelerate: The Accelerationist Reader</a>
+        <span>Edited by Robin Mackay and Armen Avanessian</span>
+        <blockquote>
+          <p>"Accelerationism is a political heresy: the insistence that the only radical political response to capitalism is not to protest, disrupt, or critique, nor to await its demise at the hands of its own contradictions,but to accelerate its uprooting, alienating, decoding, abstractive tendencies...At the basis of all accelerationist thought lies the assertion that the crimes, contradictions and absurdities of capitalism have to be countered with a politically and theoretically progressive attitude towards its constituent elements. Accelerationism seeks to side with the emancipatory dynamic that broke the chains of feudalism and ushered in the constantly ramifying range of practical possibilities characteristic of modernity. The focus of much accelerationist thinking is the examination of the supposedly intrinsic link between these transformative forces and the axiomatics of exchange value and capital accumulation that format contemporary planetary society."</p>
+        </blockquote>
+      </li>
+      <li data-id="41" data-year="2021" data-cover="41" data-color="#ba759c">
+        <a href="https://www.likavcan.com/articles/introduction-to-comparative-planetology">Introduction to Comparative Planetology</a>
+        <span>Lukáš Likavčan</span>
+        <blockquote>
+          <p>"Inasmuch as each genre of geopolitics deploys some figure of the planet, comparative planetology falls within the scope of the larger philosophical discipline of cosmology — the study of the metaphysical organisation of the universe. Each figure of the planet represents a <i>cosmogram </i>— a model of a metaphysical organisation, a little planetarium of relations. As architectural, visual, or discursive techniques, cosmograms present the totality of the metaphysical realm in a concrete form, establishing “the relation between different domains or ontological levels"."</p>
+        </blockquote>
+      </li>
+      <li data-id="42" data-year="2021" data-cover="42" data-color="#eddfbc">
+        <a href="http://digitalmilieu.net/books/recursivity-and-contingency">Recursivity and Contingency</a>
+        <span>Yuk Hui</span>
+        <blockquote>
+          <p>"What is called soul is the capacity of coming back to itself in order to know itself and determine itself — every time it departs from itself, it actualized its own reflection in traces, which we call memory. It is in this extra in the form of difference that witnesses the movement of time, while at the same time modifying the being that is itself time, so that it consequently constitutes the dynamic of the whole. Every difference is a differing, deferring in time and being differed in space, a new creation. Every reflective movement leaves a trace like a road mark, every trace presents a questioning, to which the answer can be addressed only by the movement in its totality"</p>
+        </blockquote>
+      </li>
+      <li data-id="43" data-year="2021" data-cover="43" data-color="#d57623">
+        <a href="https://www.goodreads.com/book/show/13082435-gua-viva">Água Viva</a>
+        <span>Clarice Lispector</span>
+        <blockquote>
+          <p>“What is a mirror? It’s the only invented material that is natural. Whoever looks at a mirror, whoever manages to see it without seeing himself, whoever understands that its depth consists of being empty, whoever walks inside its transparent space without leaving the trace of his own image upon it—that somebody has understood its mystery of thing. For that to happen one must surprise it when it’s alone, when it’s hanging in an empty room, without forgetting that the finest needle before it can transform it into the simple image of a needle, so sensitive is the mirror in its quality of lightest reflection, only image and not the body. Body of the thing.”</p>
+        </blockquote>
+      </li>
+      <li data-id="44" data-year="2021" data-cover="44" data-color="#30569b">
+        <a href="https://www.goodreads.com/book/show/4009.Nine_Stories">Nine Stories</a>
+        <span>J. D. Salinger</span>
+        <blockquote>
+          <p>“You're just being logical...You're just giving me a regular, intelligent answer. I was trying to help you. You asked me how I get out of the finite dimensions when I feel like it. I certainly don't use logic when I do it. Logic's the first thing you have to get rid of.”</p>
+        </blockquote>
+      </li>
+      <li data-id="45" data-year="2021" data-cover="45" data-color="#e6e4d8">
+        <a href="https://www.e-flux.com/journal/46/60088/maximum-jailbreak">Maximum Jailbreak</a>
+        <span>Benedict Singleton</span>
+        <blockquote>
+          <p>"It seems obvious that we are confined in space to the surface of the earth, and in time to the length of a life. Fedorov’s imaginative achievement revolves around refusing to mistake the ubiquity of these constraints—for all the great hold they exert—as inescapable necessities we have no choice but to accept. Those who point to the huge expanse of the earth and the whole terrestrial history of life—this is nothing but myopia, squalid provincialism. In isolated form, this is the characteristic gesture of cosmism, what we might call the “cosmist impulse”: to consider the earth a trap, and to understand the common project of philosophy, economics, and design as being the formulation of means to escape from it: to conceive a jailbreak at the maximum possible scale, a heist in which we steal ourselves from the vault.""</p>
+        </blockquote>
+      </li>
+      <li data-id="46" data-year="2021" data-cover="46" data-color="#efeadf">
+        <a href="https://www.goodreads.com/en/book/show/52950063">Frank Ramsey: A Sheer Excess of Powers</a>
+        <span>Cheryl Misak</span>
+        <blockquote>
+          <p>“In time the world will cool and everything will die; but that is a long time off still, and its present value at compound discount is almost nothing. Nor is the present less valiable because the future will be blank. Humanity, which fills the foreground of my picture, I find interesting and on the whole admirable. I find, just now at least, the world a pleasant and exciting place. You may find it depressing; I am sorry for you, and you despise me...On the other hand, I pity you with reason, because it is pleasanter to be thrilled than to be depressed, and not merely pleasanter but better for all one's activities.”</p>
+        </blockquote>
+      </li>
+      <li data-id="47" data-year="2021" data-cover="47" data-color="#d7c9ab">
+        <a href="https://www.goodreads.com/book/show/53410.Blow_Up_and_Other_Stories">Blow-Up and Other Stories</a>
+        <span>Julio Cortázar</span>
+        <blockquote>
+          <p>“There was a time when I thought a great deal about the axolotls. I went to see themm in the aquarium at the Jardin des Plantes and stayed for hours watching them, observing their immobility, their faint movements. Now I am an axolotl."</p>
+        </blockquote>
+      </li>
+      <li data-id="48" data-year="2021" data-cover="48" data-color="#f6f1e3">
+        <a href="https://www.goodreads.com/book/show/19637099-the-nonexistent-knight">The Nonexistent Knight</a>
+        <span>Italo Calvino</span>
+        <blockquote>
+          <p>“It was the hour in which objects lose the consistency of shadow that accompanies them during the night and gradually reacquire colors, but seem to cross meanwhile an uncertain limbo, faintly touched, just breathed on by light; the hour in which one is least certain of the world's existence.”</p>
+        </blockquote>
+      </li>
+      <li data-id="49" data-year="2021" data-cover="49" data-color="#232833">
+        <a href="https://www.urbanomic.com/edition/x-risk/">X-Risk</a>
+        <span>Thomas Moynihan</span>
+        <blockquote>
+          <p>“This is a book about human extinction. More specifically, it is a book about the history of humans thinking about human extinction. It examines how and when our species first became concerned about its ultimate fate. Because, like all important scientific, philosophical, or ethical ideas—from general relativity to gender equality—in order to become a subject of discussion and debate, this idea first had to be discovered.”</p>
+        </blockquote>
+      </li>
+      <li data-id="50" data-year="2021" data-cover="50" data-color="#c56746">
+        <a href="https://www.penguinrandomhouse.com/books/646936/medium-design-by-keller-easterling/">Medium Design</a>
+        <span>Keller Easterling</span>
+        <blockquote>
+          <p>“Designers are very good at making things, but medium design is less like making a thing and more like having your hands on the faders and toggles of organization. It is the design of interdependencies, chemistries, chain reactions and ratchets. It benefits from an artistic curiosity about spatial wiring or reagents in spatial mixtures, a curiosity about designing not a single object but a platform for inflecting populations of objects or setting up relative potentials within them."</p>
+        </blockquote>
+      </li>
+      <li data-id="51" data-year="2021" data-cover="51" data-color="#646343">
+        <a href="https://www.zonebooks.org/books/109-a-thousand-years-of-nonlinear-history">A Thousand Years of Nonlinear History</a>
+        <span>Manuel DeLanda</span>
+        <blockquote>
+          <p>“Imperfect knowledge, incomplete assessment of feedback, limited memory and recall, as well as poor problem-solving skils, result in a form of rationality that attains not optimal decisions but more or less satisfactory compromises between conflicting constraints."</p>
+        </blockquote>
+      </li>
+      <li data-id="52" data-year="2021" data-cover="52" data-color="#593830">
+        <a href="https://www.goodreads.com/book/show/117833.The_Master_and_Margarita">The Master and Margarita</a>
+        <span>Mikhail Bulgakov</span>
+        <blockquote>
+          <p>“Yes, man is mortal, but that isn’t so bad. What’s bad is that sometimes he’s unexpectedly mortal, that’s the rub. And, in general, he can’t even say in the morning what he’ll be doing that very same night.”</p>
+        </blockquote>
+      </li>
+      <li data-id="53" data-year="2021" data-cover="53" data-color="#242224">
+        <a href="https://mitpressbookstore.mit.edu/book/9781999675929">The White Paper</a>
+        <span>Satoshi Nakamoto (with a guide by Jaya Klara Brekke)</span>
+        <blockquote>
+          <p>“Economic theories are now being subsumed and operationalized for the sake of computation, not the other way around. Classical economics and its cute little rational agents, who were once the only ones that "counted", are becoming a marginal fiction, used for certain purposes in a much larger machine that looks towards higher goals. Economic, political, legal and social contexts are turned into computational and mathematical problems, solved in that realm, and then reapplied in an attempt at reconfiguring the economic, political, social and legal realms. This has caused both confusion and creativity; confusion by conflating computational models with political desires and social effects, and creativity by forcing a reassessment of the boundaries between disciplines, ideologies and entities. It has raised the question of which forces and sensibilities – mathematical, algorithmic, human, institutional, cultural or religios – we want to have determining whihc aspects of our lives."</p>
+        </blockquote>
+      </li>
+      <li data-id="54" data-year="2021" data-cover="54" data-color="#c02d3f">
+        <a href="https://3ssstudios.com/products/atlas-of-anomalous-ai">Atlas of Anomalous AI</a>
+        <span>Edited by Ben Vickers and K Allado-McDowell</span>
+        <blockquote>
+          <p>"The "user" is a <i>position</i> within a system, not a type of entity or identity or species. Any animal, vegetable, or mineral that can initiate chains of interaction up and down the layers of the global stack is a kind of user. In this sense, only a small minority of Alphabet's users are individual <i>homo sapiens</i>. They are also sensors and algorithms in dizzying varieties, and their chatter and discourse are not secondary."</p>
+        </blockquote>
+      </li>
+      <li data-id="55" data-year="2021" data-cover="55" data-color="#a7b4b9">
+        <a href="https://mitpress.mit.edu/books/intelligence-and-spirit">Intelligence and Spirit</a>
+        <span>Reza Negrestani</span>
+        <blockquote>
+          <p>"Yet more importantly, it signifies the truth of our age: that we are merely living in the prehistory of intelligence...The recognition and realization of intelligence as that which dissolves all given totalities of history is a collective and common task whose fulfilment is the only true concrete way toward freedom, in the sense of both sociohistorical emancipation and the liberation of intelligence.""</p>
+        </blockquote>
+      </li>
+      <li data-id="56" data-year="2021" data-cover="56" data-color="#232321">
+        <a href="http://www.openhumanitiespress.org/books/titles/the-neganthropocene/">The Neganthropocene</a>
+        <span>Bernard Stiegler</span>
+        <blockquote>
+          <p>"Technics is an accentuation of negentropy, since it brings increased differentiation. But it is equally true that technics is an acceleration of entropy, not just because it is a process of combustion and of the dissipation of energy, but because industrial standardization seems to be leading the contemporary Anthropocene to the possibility of the destruction of life qua the burgeoning and proliferation of difference – a destruction of biodiversity, cultural diversity and the singularity of both psychic individuations and collective individuations."</p>
+        </blockquote>
+      </li>
+      <li data-id="57" data-year="2021" data-cover="57" data-color="#43766f">
+        <a href="https://www.versobooks.com/books/3091-after-geoengineering">After Geoengineering: Climate Tragedy, Repair, and Restoration</a>
+        <span>Holly Jean Buck</span>
+        <blockquote>
+          <p>"In short, rather than simpling being emerging technologies, both solar geoengineering and carbon removal would be practives that have aspects of infrastructure and social intervention. They must be wrested from the realm of technology - where only experts are permitted - and seen through the prism of projects, programs, and practices if civil society is going to attempt to shape them in a meaningfully democratic way."</p>
+        </blockquote>
+      </li>
+      <li data-id="58" data-year="2021" data-cover="58" data-color="#e7d44d">
+        <a href="https://www.versobooks.com/books/2887-the-xenofeminist-manifesto">The Xenofeminist Manifesto: A Politics for Alienation</a>
+        <span>Laboria Cuboniks</span>
+        <blockquote>
+          <p>"Our lot is cast with technoscience, where nothing is so sacred that it cannot be reengineered and transformed so as to widen our aperture of freedom, extending to gender and the human. To say that nothing is sacred, that nothing is transcendent or protected from the will to know, to tinker, and to hack, is to say that nothing is supernatural. ‘Nature’ – understood here, as the unbounded arena of science – is all there is.”</p>
+        </blockquote>
+      </li>
+      <li data-id="29" data-year="2020" data-cover="29" data-color="#56b7ba">
+        <a href="https://www.goodreads.com/book/show/17961.Collected_Fictions">Collected Fictions</a>
+        <span>Jorge Luis Borges</span>
+        <blockquote>
+          <p>“I imagined a labyrinth of labyrinths, a maze of mazes, a twisting, turning, ever-widening labyrinth that contained both past and future and somehow implied the stars. Absorbed in those illusory imaginings, I forgot that I was a pursued man; I felt myself, for an indefinite while, the abstract perceiver of the world. The vague, living countryside, the moon, the remains of the day did their work in me; so did the gently downward road, which forestalled all possibility of weariness. The evening was near, yet infinite.”</p>
+        </blockquote>
+      </li>
+      <li data-id="30" data-year="2020" data-cover="30" data-color="#eee9dd">
+        <a href="https://www.goodreads.com/book/show/374233.If_on_a_Winter_s_Night_a_Traveler">If on a Winter’s Night a Traveler</a>
+        <span>Italo Calvino</span>
+        <blockquote>
+          <p>“This is what I mean when I say I would like to swim against the stream of time: I would like to erase the consequences of certain events and restore an initial condition. But every moment of my life brings with it an accumulation of new facts, and each of these new facts bring with it consequences; so the more I seek to return to the zero moment from which I set out, the further I move away from it. . . .”</p>
+        </blockquote>
+      </li>
+      <li data-id="31" data-year="2020" data-cover="31" data-color="#2e364b">
+        <a href="https://www.goodreads.com/book/show/5933841-inherent-vice?from_search=true&amp;from_srp=true&amp;qid=DyI5YNgCfP&amp;rank=1">Inherent Vice</a>
+        <span>Thomas Pynchon</span>
+        <blockquote>
+          <p>“. . . yet there is no avoiding time, the sea of time, the sea of memory and forgetfulness, the years of promise, gone and unrecoverable, of the land almost allowed to claim its better destiny, only to have the claim jumped by evildoers known all too well, and taken instead and held hostage to the future we must live in now forever.”</p>
+        </blockquote>
+      </li>
+      <li data-id="32" data-year="2020" data-cover="32" data-color="#e7d8b7">
+        <a href="https://www.goodreads.com/book/show/9812.Six_Memos_For_The_Next_Millennium">Six Memos for the Next Millennium</a>
+        <span>Italo Calvino</span>
+        <blockquote>
+          <p>“If I had to choose an auspicious sign for the approach of the new millennium, I would choose this: the sudden nimble leap of the poet/philosopher who lifts himself against the weight of the world, proving that its heaviness contains the secret of lightness, while what many believe to be the life force of the times—loud and aggressive, roaring and rumbling—belongs to the realm of death, like a graveyard of rusted automobiles.”</p>
+        </blockquote>
+      </li>
+      <li data-id="33" data-year="2020" data-cover="33" data-color="#e76f39">
+        <a href="https://www.goodreads.com/book/show/28251250-white-noise?from_search=true&amp;from_srp=true&amp;qid=fRoECzVZFL&amp;rank=1">White Noise</a>
+        <span>Don DeLillo</span>
+        <blockquote>
+          <p>“We drove 22 miles into the country around Farmington. There were meadows and apple orchards. White fences trailed through the rolling fields. Soon the sign started appearing. THE MOST PHOTOGRAPHED BARN IN AMERICA. We counted five signs before we reached the site. There were 40 cars and a tour bus in the makeshift lot. We walked along a cowpath to the slightly elevated spot set aside for viewing and photographing. All the people had cameras; some had tripods, telephoto lenses, filter kits. A man in a booth sold postcards and slides -- pictures of the barn taken from the elevated spot. We stood near a grove of trees and watched the photographers. Murray maintained a aprolonged silence, occasionally scrawling some notes in a little book.</p>
+          <p>"No one sees the barn," he said finally. A long silence followed.</p>
+          <p>"Once you've seen the signs about the barn, it becomes impossible to see the barn."</p>
+        </blockquote>
+      </li>
+      <li data-id="34" data-year="2020" data-cover="34" data-color="#322d30">
+        <a href="https://www.goodreads.com/book/show/803547.The_Grasshopper">The Grasshopper: Games, Life, and Utopia</a>
+        <span>Bernard Suits</span>
+        <blockquote>
+          <p>“My conclusion is that to play a game is to engage in activity directed towards bringing about a specific state of affairs. using only means permitted by rules. where the rules prohibit more efficient in favour ofless efficient means. and where such rules are accepted just because they make possible such activity.”</p>
+        </blockquote>
+      </li>
+      <li data-id="35" data-year="2020" data-cover="35" data-color="#a89862">
+        <a href="https://www.goodreads.com/book/show/53413.Hopscotch">Hopscotch</a>
+        <span>Julio Cortázar</span>
+        <blockquote>
+          <p>“She is suffering somewhere. She has always suffered. She is very gay, she adores yellow, her bird is the blackbird, her time is night, her bridge is the Pont des Arts.”</p>
+        </blockquote>
+      </li>
+      <li data-id="14" data-year="2019" data-cover="14" data-color="#f5f1ea">
+        <a href="https://en.wikipedia.org/wiki/Simulacra_and_Simulation">Simulacra and Simulation</a>
+        <span>Jean Baudrillard</span>
+        <blockquote>
+          <p>"By crossing into a space whose curvature is no longeer that of the real, nor that of truth, the era of simulation is inaugurated by a liquidation of all referentials - worse: with theire artificial resurrection in the systems of signs, a material is more malleable than meaning, in that it lends itself to all systems of equivalences, to all binary oppositions, to all combinatory algebra. It is no longer a question of substituting the signs of the real for the real, that is to say an operation of deterring every real process via its operational double, a programmatic, metastable, perfectly descriptive machine that offers alll signs of the real and short-circuits all of its vicissitudes."</p>
+        </blockquote>
+      </li>
+      <li data-id="15" data-year="2019" data-cover="15" data-color="#263942">
+        <a href="https://www.goodreads.com/book/show/6750.The_Broom_of_the_System">The Broom of the System</a>
+        <span>David Foster Wallace</span>
+        <blockquote>
+          <p>“...she asked me which part of the broom was more elemental, more fundamental, in my opinion, the bristles or the handle. The bristles or the handle. And I hemmed and hawed, and she swept more and more violently, and I got nervous, and finally when I said I supposed the bristles, because you could after a fashion sweep without the handle, by just holding on to the bristles, but couldn’t sweep with just the handle, she tackled me, and knocked me out of my chair, and yelled into my ear something like, ’Aha, that’s because you want to sweep with the broom, isn’t it? It’s because of what you want the broom for, isn’t it?’ Et cetera. And that if what we wanted a broom for was to break windows, then the handle was clearly the fundamental essence of the broom, and she illustrated with the kitchen window, and a crowd of the domestics gathered; but that if we wanted the broom to sweep with, see for example the broken glass, sweep sweep, the bristles were the thing’s essence. No? What now, then? With pencils? No matter. Meaning as fundamentalness. Fundamentalness as use. Meaning as use. Meaning as fundamentalness…"</p>
+          <p>And then Gramma Lenore noticed that one component of the facility that this method couldn’t be applied to was the patients themselves, because they <i>had</i> no function, no use, weren’t good for anything at all...She told me this drove her up the wall...So Gramma Lenore perceived loss of identity without function. She wanted to be useful, she said to me”.</p>
+        </blockquote>
+      </li>
+      <li data-id="16" data-year="2019" data-cover="16" data-color="#eeece4">
+        <a href="https://www.nature.com/articles/460329a">The Complete Cosmicomics</a>
+        <span>Italo Calvino</span>
+        <blockquote>
+          <p>“Praise to be the stars that implode. A new freedom opens up within them: annulled from space, exonerated from time, existing at last, for themselves alone and no longer in relation to all the rest, perhaps only they can be sure they really exist.”</p>
+        </blockquote>
+      </li>
+      <li data-id="17" data-year="2019" data-cover="17" data-color="#37568c">
+        <a href="https://www.goodreads.com/book/show/4671.The_Great_Gatsby">The Great Gatsby</a>
+        <span>F. Scott Fitzgerald</span>
+        <blockquote>
+          <p>“...It occurred to me that there was no difference between men, in intelligence or race, so profound as the difference between the sick and the well.”</p>
+        </blockquote>
+      </li>
+      <li data-id="18" data-year="2019" data-cover="18" data-color="#162c43">
+        <a href="https://www.goodreads.com/book/show/7679344-notebooks-of-the-mind">Notebooks Of The Mind</a>
+        <span>Vera John-Steiner</span>
+        <blockquote>
+          <p>“In the never ending apprenticeship of scientific training, the thought activity of greatest importance is the pulling together into a whole - the <i>synthesis</i> - of bits and fragments of experience, which the thinker had previously known as separate”.</p>
+        </blockquote>
+      </li>
+      <li data-id="19" data-year="2019" data-cover="19" data-color="#efeae0">
+        <a href="https://www.goodreads.com/book/show/9809.Invisible_Cities">Invisible Cities</a>
+        <span>Italo Calvino</span>
+        <blockquote>
+          <p>"With cities, it is as with dreams: everything imaginable can be dreamed, but even the most unexpected dream is a rebus that conceals a desire or, its reverse, a fear. Cities, like dreams, are made of desires and fears, even if the thread of their discourse is secret, their rules are absured, their perspectives deceitful, and everything conceals something else...Cities also believe they are the work of the mind or of chance, but neither the one nor the other suffices to hold up their walls. You take delight not in a city's seven or seventy wonders, but in the answer it gives to a question of yours."</p>
+        </blockquote>
+      </li>
+      <li data-id="20" data-year="2019" data-cover="20" data-color="#e4d4af">
+        <a href="https://www.goodreads.com/book/show/4406.East_of_Eden">East of Eden</a>
+        <span>John Steinbeck</span>
+        <blockquote>
+          <p>“But the Hebrew word, the word <i>timshel</i>—‘Thou mayest’— that gives a choice. It might be the most important word in the world. That says the way is open. That throws it right back on a man. For if ‘Thou mayest’—it is also true that ‘Thou mayest not.”</p>
+        </blockquote>
+      </li>
+      <li data-id="21" data-year="2019" data-cover="21" data-color="#392f2e">
+        <a href="https://www.newyorker.com/magazine/2012/06/04/the-clockwork-condition">A Clockwork Orange</a>
+        <span>Anthony Burgess</span>
+        <blockquote>
+          <p>“Is it better for a man to have chosen evil than to have good imposed upon him?...If he can only perform good or only perform evil, then he is a clockwork orange—meaning that he has the appearance of an organism lovely with colour and juice but is in fact only a clockwork toy to be wound up by God or the Devil.”</p>
+        </blockquote>
+      </li>
+      <li data-id="22" data-year="2019" data-cover="22" data-color="#ebd4ae">
+        <a href="https://www.goodreads.com/book/show/28186093-against-everything">Against Everything: Essays</a>
+        <span>Mark Greif</span>
+        <blockquote>
+          <p>“Aestheticism asks you to view every object as you would a work of art...You <i>experience</i> a work of art. You go into it. Not just as a calm onlooker...you feel or taste everything; you lust for it, let it overwhelm you, amplify it to titillate or satisfy or disgust you; you mentally twist the canvas to wring it dry.</p>
+          <p>The discipline is to learn to see the rest of the world in just that way…”<i>Look more closely</i>” is the basic answer of the aesthete to any failure of experience: “For anything to become interesting you simply have to look at it for a long time”, wrote Flaubert.</p>
+          <p>Life becomes the scene of total, never-ending experience, as long as the aesthete can muster the intensity to regard it this way…”External reality has to enter into us, almost enough to make us cry out, if we are to represent it properly”. Flaubert became a representer because he wished to <i>live</i>.</p>
+          <p>Perfectionism, in contrast, puts the self before everything. It charges the self with weighing and choosing every behaviour and every aspect of its way of living...You learn to consider the people and things of the world - a farmer, a stockbroker, your friend or enemy, but also any conversation, or book, or even a pond or tree - as if each might suggest an “example” of a way you, too, could be.</p>
+          <p>In becoming an example, each thing invites you to measure and change yourself - and therefore change your life. Perfection makes you weigh every experience against the state of your self and accept or refuse it.”</p>
+        </blockquote>
+      </li>
+      <li data-id="23" data-year="2019" data-cover="23" data-color="#9c4437">
+        <a href="https://www.goodreads.com/book/show/4982.The_Sirens_of_Titan">The Sirens of Titan</a>
+        <span>Kurt Vonnegut</span>
+        <blockquote>
+          <p>“A purpose of human life, no matter who is controlling it, is to love whoever is around to be loved.”</p>
+        </blockquote>
+      </li>
+      <li data-id="24" data-year="2019" data-cover="24" data-color="#665542">
+        <a href="https://www.goodreads.com/book/show/10799.A_Farewell_to_Arms">A Farewell to Arms</a>
+        <span>Ernest Hemingway</span>
+        <blockquote>
+          <p>“No, that is the great fallacy: the wisdom of old men. They do not grow wise. They grow careful.”</p>
+        </blockquote>
+      </li>
+      <li data-id="25" data-year="2019" data-cover="25" data-color="#edeae1">
+        <a href="https://www.chelseagreen.com/product/thinking-in-systems/">Thinking in Systems: A Primer</a>
+        <span>Donella H. Meadows</span>
+        <blockquote>
+          <p>“There are no separate systems. The world is a continuum. Where to draw a boundary around a system depends on the purpose of the discussion.”</p>
+        </blockquote>
+      </li>
+      <li data-id="26" data-year="2019" data-cover="26" data-color="#e8bb36">
+        <a href="https://www.themarginalian.org/figuring/">Figuring</a>
+        <span>Maria Popova</span>
+        <blockquote>
+          <p>“We spend our lives trying to discern where we end and the rest of the world begins.</p>
+          <p>“Even the farthest seers can't bend their gaze beyond their era's horizon of possibility, but the horizon shifts with each incremental revolution as the human mind peers outward to take in nature, then turns inward to question its own givens. We sieve the world through the mesh of these certitudes, tautened by nature and culture, but every once in a while—whether by accident or conscious effort-the wire loosens and the kernel of revolution slips through.”</p>
+        </blockquote>
+      </li>
+      <li data-id="27" data-year="2019" data-cover="65" data-color="#8dbba4">
+        <a href="https://www.goodreads.com/book/show/44788820-savage-gods">Savage Gods</a>
+        <span>Paul Kingsnorth</span>
+        <blockquote>
+          <p>"I think I have walked into some wood, and lost sight of my words in the dimness. I thought I knew what words were for and how to use them. But I thought a lot of things and suddenly, now, in the last year perhaps, none of them seem to matter at all. Where did my strong political views go? I used to know how the world ought to work. I used to know what I wanted to say, to think, to write. Now I don’t know why I would have ever thought that”.</p>
+        </blockquote>
+      </li>
+      <li data-id="28" data-year="2019" data-cover="28" data-color="#fcf7e8">
+        <a href="https://lareviewofbooks.org/article/are-words-the-enemy-of-belonging-on-paul-kingsnorths-savage-gods/">Finite and Infinite Games</a>
+        <span>James P. Carse</span>
+        <blockquote>
+          <p>“There are at least two kinds of games. One could be called finite, the other infinite. A finite game is played for the purpose of winning, an infinite game for the purpose of continuing the play”.</p>
+          <p>“A finite player is trained not only to anticipate every future possibility, but to control the future...This is the finite player in the mode of seriousness with its dread of unpredictable consequence. Infinite players, on the other hand, continue their play in the expectation of being surprised. If surprise is no longer possible, all play ceases.”</p>
+          <p>“No one can play a game alone. One cannot be human by oneself. There is no selfhood where there is no community. We do not relate to others as the persons we are; we are who we are in relating to others.”</p>
+        </blockquote>
+      </li>
+      <li data-id="0" data-year="2018" data-cover="0" data-color="#63a2ab">
+        <a href="https://mitpress.mit.edu/books/object">The Object</a>
+        <span>Edited by Antony Hudek</span>
+        <blockquote>
+          <p>"The head is separate; the hand is separate. Body and mind are separate.</p>
+          <p>The hand is a mirror for the mind – wrap your arm over your head, lodging your elbow behind and grabbing your chin with your hand. The act is now complete. Held, you are holding. You are object and subject, viewed and voyeur."</p>
+        </blockquote>
+      </li>
+      <li data-id="1" data-year="2018" data-cover="1" data-color="#c44332">
+        <a href="https://www.penguinrandomhouse.com/books/286568/siddhartha-by-hermann-hesse/9780142437186/readers-guide/">Siddhartha</a>
+        <span>Hermann Hesse</span>
+        <blockquote>
+          <p>“He no longer saw the face of his friend Siddhartha, instead he saw other faces, many, a long sequence, a flowing river of faces, of hundreds, of thousands, which all came and disappeared, and yet all seemed to be there simultaneously, which constantly changed and renewed themselves, and which were still all Siddhartha...he saw all of these figures and faces in a thousand relationships with one another, each one helping the other, loving it, hating it, destroying it, giving re-birth to it, each one was a will to die, a passionately painful confession of transitoriness, and yet none of them died, each one only transformed, was always re-born, received evermore a new face, without any time having passed between the one and the other face— and all of these figures and faces rested, flowed, generated themselves, floated along and merged with each other, and they were all constantly covered by something thin, without individuality of its own, but existing, like a thin glass or ice, like a transparent skin, a shell or mold or mask of water, and this mask was smiling, and this mask was Siddhartha’s smiling face...”</p>
+        </blockquote>
+      </li>
+      <li data-id="2" data-year="2018" data-cover="2" data-color="#417454">
+        <a href="http://www.bbc.com/culture/story/20180524-one-hundred-years-of-solitude-redefining-latin-america">One Hundred Years of Solitude</a>
+        <span>Gabriel García Márquez</span>
+        <blockquote>
+          <p>“What did you expect? he murmured. Time passes.”</p>
+        </blockquote>
+      </li>
+      <li data-id="3" data-year="2018" data-cover="3" data-color="#ad7665">
+        <a href="https://en.wikipedia.org/wiki/Tractatus_Logico-Philosophicus">Tractatus Logico-Philosophicus</a>
+        <span>Ludwig Wittgenstein</span>
+        <blockquote>
+          <p>“Objects make up the substance of the world...Objects are what is unalterable and subsistent; their configuration is what is changing and unstable. The configuration of objects produces states of affairs...In a state of affairs objects stand in a determinate relation to one another...The totality of existing states of affairs is the world”.</p>
+        </blockquote>
+      </li>
+      <li data-id="4" data-year="2018" data-cover="4" data-color="#e3d6bb">
+        <a href="https://www.goodreads.com/book/show/865.The_Alchemist">The Alchemist</a>
+        <span>Paulo Coelho</span>
+        <blockquote>
+          <p>“When we love, we always strive to become better than we are. When we strive to become better than we are, everything around us becomes better too.”</p>
+        </blockquote>
+      </li>
+      <li data-id="5" data-year="2018" data-cover="5" data-color="#f8f3df">
+        <a href="https://www.nytimes.com/2012/11/16/books/both-flesh-and-not-by-david-foster-wallace.html">Both Flesh and Not</a>
+        <span>David Foster Wallace</span>
+        <blockquote>
+          <p>"The need to indite, inscribe – be its fulfillment exhilarating or palliative or, as is more usual, neither – springs from the doubly-bound panic felt by most persons who spend a lot of time up in their own personal heads...the need to get the words & voices not only out – outside the sixteen-inch diameter of both that both births and imprisons them - but also down...a necessary affirmation of an outside, some Exterior one’s written record can not only communicate with but inhabit...”I EXIST” is the signal that throbs under most voluntary writing - & all good writing.""</p>
+        </blockquote>
+      </li>
+      <li data-id="6" data-year="2018" data-cover="6" data-color="#3f4856">
+        <a href="https://us.macmillan.com/books/9780312278496">The Glass Bead Game</a>
+        <span>Hermann Hesse</span>
+        <blockquote>
+          <p>“My life, I resolved, ought to be a perpetual transcending, a progression from stage to stage; I wanted it to pass through one area after the next, leaving each behind, as music moves on from theme to theme, from tempo to tempo, playing each out to the end, completing each and leaving it behind, never tiring, never sleeping, forever wakeful, forever in the present. In connection with the experiences of awakening, I had noticed that such stages and such areas exist, and that each successive period in one’s life bears within itself, as it is approaching its end, a note of fading and eagerness for death. That in turn leads to a shifting to a new area, to awakening and new beginnings.”</p>
+        </blockquote>
+      </li>
+      <li data-id="7" data-year="2018" data-cover="7" data-color="#242730">
+        <a href="https://www.nytimes.com/2016/05/24/magazine/on-reading-portrait-of-the-artist-as-a-young-man.html?login=google">A Portrait of the Artist as a Young Man</a>
+        <span>James Joyce</span>
+        <blockquote>
+          <p>“Art, therefore, becomes for Stephen a way of rewriting his experiences and anaesthetising his encounters...”</p>
+        </blockquote>
+      </li>
+      <li data-id="8" data-year="2018" data-cover="8" data-color="#f2eedf">
+        <a href="https://www.hachettebooks.com/titles/paul-hoffman/the-man-who-loved-only-numbers/9780786863624/">The Man Who Loved Only Numbers</a>
+        <span>Paul Hoffman</span>
+        <blockquote>
+          <p>“He would share conjectures because his goal was not to be the first to prove something...rather his goal was to see that somebody proved it – with or without him.”</p>
+          <p>“Erdos contributed an enormous amount to mathematics...but for me his even greater importance is that he created a large number of mathematicians...He was the problem poser par excellence...When we are fumbling with our research, it is because we are not asking the right question...Erdos not only asked the right question. He asked them of the right person. He knew better than you yourself knew what you were capable of...He gave the confidence that many of us needed to embark on mathematical research.”</p>
+        </blockquote>
+      </li>
+      <li data-id="9" data-year="2018" data-cover="9" data-color="#ef7c38">
+        <a href="https://www.nytimes.com/1973/05/03/books/vonnegut-breakfast.html">Breakfast of Champions</a>
+        <span>Kurt Vonnegut</span>
+        <blockquote>
+          <p>“We are healthy only to the extent that our ideas are humane.”</p>
+        </blockquote>
+      </li>
+      <li data-id="10" data-year="2018" data-cover="10" data-color="#ede9de">
+        <a href="https://us.macmillan.com/books/9780374146702">When Einstein Walked with Gödel</a>
+        <span>Jim Holt</span>
+        <blockquote>
+          <p>“In his letter, Langlands proposed the possibility of a deep analogy between two theories that seemed to lie at opposite ends of the mathematical cosmos: the theory of Galois groups, which concerns symmetries in the realm of numbers, and “harmonic analysis”, which concerns how complicated waves are build up from simple harmonies. Certain structures in the harmonic world “knew” about mysterious patterns in the world of numbers This is might be possible to use the methods of one world to reveal hidden harmonies in the other – so Langlands conjectured. If Weil did not find the intuitions in the letter persuasive, Langlands added, “I am sure you have a waste basket handy”.”</p>
+        </blockquote>
+      </li>
+      <li data-id="11" data-year="2018" data-cover="11" data-color="#477b83">
+        <a href="https://www.penguinrandomhouse.ca/books/536777/let-my-people-go-surfing-by-yvon-chouinard-foreword-by-naomi-klein/9780143109679">Let My People Go Surfing</a>
+        <span>Yvon Chouinard</span>
+        <blockquote>
+          <p>“A master in the art of living draws no sharp distinction between his work and his play; his labor and his leisure; his mind and his body; his education and his recreation. He hardly knows which is which. He simply pursues his vision of excellence through whatever he is doing, and leaves others to determine whether he is working or playing. To himself, he always appears to be doing both.”</p>
+        </blockquote>
+      </li>
+      <li data-id="12" data-year="2018" data-cover="12" data-color="#353440">
+        <a href="http://www.harukimurakami.com/book/what-i-talk-about-when-i-talk-about-running-a-memoir">What I Talk About When I Talk About Running</a>
+        <span>Haruki Murakami</span>
+        <blockquote>
+          <p>“It’s not much fun to be misunderstood or criticized, but rather a painful experience that hurts people deeply. As I’ve gotten older, though, I’ve gradually come to the realization that this kind of pain and hurt is a necessary part of life. If you think about it, it’s precisely because people are different from others that they’re able to create their own independent selves...the fact that I’m me and no one else is one of my greatest assets. Emotional hurt is the price a person has to pay in order to be independent."</p>
+        </blockquote>
+      </li>
+      <li data-id="13" data-year="2018" data-cover="13" data-color="#faf6ea">
+        <a href="https://www.amazon.com/Alexander-Calder-Inventor-Anne-Grace/dp/887439828X">Alexander Calder: Radical Inventor</a>
+        <span>Edited by Elizabeth Hutton Turner and Anne Grace</span>
+        <blockquote>
+          <p>"...each turn of a mobile is "an inspiration of the moment. In it you can discern the theme composed by its maker, but the mobile weaves a thousant variations on it. It is a little like a hot-jazz tune, unique and emphemeral, like the sky in the morning"...his mobiles are "lyrical inventions" that help us see the universe as a beautiful mix of predictable patterns and unexpected pivots".</p>
+        </blockquote>
+      </li>
+    </ol>
+  </main>
+</body>
+</html>
