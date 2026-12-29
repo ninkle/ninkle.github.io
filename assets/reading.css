@@ -213,7 +213,7 @@
 .browse { display:flex; gap: .65rem; align-items:center; margin: .7rem 0 .9rem -.5rem; color: var(--muted); font-size: calc(.82rem - var(--type-reduction)); }
 .browse button { width: 2rem; height: 2.35rem; font-size: calc(1.12rem - var(--type-reduction)); }
 #passage { overflow: auto; min-height: 0; scrollbar-width: thin; overscroll-behavior: contain; }
-blockquote { margin:0; font-size: calc(clamp(14px,1.06vw,17px) - var(--type-reduction)); line-height: 1.6; text-wrap: pretty; }
+blockquote { margin:0; font-size: var(--prose-size); line-height: 1.6; text-wrap: pretty; }
 .close { display:none; }
 
 /* Author index shares the shelf column and the sticky reading margin. */
@@ -315,7 +315,6 @@ blockquote { margin:0; font-size: calc(clamp(14px,1.06vw,17px) - var(--type-redu
   #author { font-size: var(--label-size); }
   .close { display:block; position:absolute; right:10px; top:5px; font-size: calc(1.5rem - var(--type-reduction)); width:42px; height:42px; }
   .browse { margin:.35rem 0 .35rem -.5rem; }
-  blockquote { font-size: calc(15px - var(--type-reduction)); }
 }
 @media (max-height: 540px) {
   .library header { position: static; }

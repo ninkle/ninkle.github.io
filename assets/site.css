@@ -15,6 +15,7 @@
   --type-reduction: 2px;
   --heading-size: calc(clamp(1.5rem, 2.55vw - .23rem, 2.47rem) - var(--type-reduction));
   --body-size: calc(clamp(.875rem, 1.24vw - .24rem, 1rem) - var(--type-reduction));
+  --prose-size: calc(clamp(14px, 1.06vw, 17px) - var(--type-reduction));
   --label-size: calc(.875rem - var(--type-reduction));
   --caption-size: calc(.85rem - var(--type-reduction));
   --edge: clamp(28px, 19vw - 104px, 200px);
@@ -64,6 +65,11 @@ p + p { margin-top: 1em; }
   }
 }
 
+/* Keep the biography and reading excerpts at the same size. */
+@media (max-width: 600px), (max-width: 840px) and (hover: none) {
+  :root { --prose-size: calc(15px - var(--type-reduction)); }
+}
+
 /* Homepage */
 .home {
   display: grid;
@@ -97,7 +103,7 @@ p + p { margin-top: 1em; }
 .archive a { padding: .375rem 0 .625rem; }
 .contact span { margin-left: .2em; font-size: .85em; color: var(--muted); }
 .bio {
-  font-size: var(--body-size);
+  font-size: var(--prose-size);
   line-height: 1.6;
   text-wrap: pretty;
 }
