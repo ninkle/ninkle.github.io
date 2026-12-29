@@ -72,6 +72,7 @@ p + p { margin-top: 1em; }
 
 /* Homepage */
 .home {
+  --bio-size: calc(var(--prose-size) + 1px);
   display: grid;
   grid-template-columns: max-content minmax(0, 31rem);
   align-items: center;
@@ -85,7 +86,6 @@ p + p { margin-top: 1em; }
 .identity { text-align: center; }
 .identity img {
   margin-inline: auto;
-  width: calc(6.8 * var(--heading-size));
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: 64% center;
@@ -104,15 +104,31 @@ p + p { margin-top: 1em; }
 .archive a { padding: .375rem 0 .625rem; }
 .contact span { margin-left: .2em; font-size: .85em; color: var(--muted); }
 .bio {
-  font-size: calc(var(--prose-size) + 1px);
+  font-size: var(--bio-size);
   line-height: 1.6;
   text-wrap: pretty;
 }
 .bio p + p { margin-top: calc(1.45 * (1em + var(--type-reduction))); }
 
-@media (min-width: 781px) {
-  /* Balance the bio against the visible links, excluding their bottom padding. */
-  .home main { position: relative; bottom: .5rem; }
+@media (width > 780px) {
+  .masthead {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    /* Align with the first line of type and allow for the links' bottom padding. */
+    padding-top: calc(.45 * var(--bio-size));
+    margin-bottom: -.5625rem;
+  }
+  .identity { display: contents; }
+  .identity img {
+    /* Fill the space above the name without increasing the grid row height. */
+    height: 0;
+    width: auto;
+    flex: 1 0 0px;
+    max-height: calc(8.5 * var(--heading-size));
+  }
 }
 
 @media (max-width: 780px) {
