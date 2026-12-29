@@ -11,7 +11,7 @@ if (location.protocol === 'https:' && /^\/reading(?:\.html)?$/.test(location.pat
 // Tuple format: reading id, thickness, height, optional jacket colour.
 const bays = [
   [
-    { books:[[98,9,87],[89,7,88],[92,11,81],[10,12,90],[56,9,86]] },
+    { books:[[111,9,87],[89,7,88],[92,11,81],[10,12,90],[56,9,86]] },
     { angle:-19, books:[[37,7,84],[15,14,85]] }
   ],
   [
@@ -88,12 +88,13 @@ const records = Array.from(catalog.children, item => {
   const {id, color, year, cover, pages, ink, aspect} = item.dataset;
   const link = item.querySelector('a');
   return {
-    id: Number(id), year, color, ink, aspect: Number(aspect), pages: Number(pages), title: link.textContent, href: link.href,
+    id: Number(id), previousId: item.dataset.previousId, year, color, ink, aspect: Number(aspect), pages: Number(pages), title: link.textContent, href: link.href,
     author: item.querySelector('span').textContent,
     quote: item.querySelector('blockquote'),
     image: /^\d+$/.test(cover) && cover !== '45' ? 'assets/covers/' + cover + '.webp' : ''
   };
 }).sort((a,b)=>a.id-b.id);
+const booksById = new Map(records.map(book => [book.id, book]));
 const years = [...new Set(records.map(book => book.year))].sort((a,b)=>b-a);
 let selected = '', current, available, pinned = false, byAuthor = false;
 
@@ -278,7 +279,7 @@ function spine(book, w, h, color) {
 
 function place(bay, tuple, x, bottom, angle, exposed) {
   const [id,w,h,tint] = tuple;
-  const book = records[id];
+  const book = booksById.get(id);
   const color = tint ? '#'+tint : book.color;
   const rand = randomSource(id*1663+917);
   const button = document.createElement('button');
@@ -479,7 +480,10 @@ for (const year of ['',...years]) {
   btn.value=year;
   btn.onclick=()=>{
     if (year===selected) return;
-    history.pushState(null,'',year ? '#'+year : location.href.split('#')[0]);
+    const url = new URL(location.href);
+    url.searchParams.delete('book');
+    url.hash = year;
+    history.pushState(null,'',url);
     filter();
   };
   $('nav').append(btn);
@@ -520,8 +524,16 @@ document.addEventListener('click',e=>{
   if (!details.contains(e.target) && !e.target.closest('.book, #authors button')) closeDetails();
 });
 const requestedBook = new URLSearchParams(location.search).get('book');
-filter(records.find(b=>String(b.id)===requestedBook));
-if (requestedBook===String(current.id)) {
+const preferred = records.find(b => String(b.id) === requestedBook || b.previousId === requestedBook);
+// Keep links to either copy of a merged book pointing at its corrected year.
+if (preferred && (preferred.previousId === requestedBook || (location.hash && location.hash.slice(1) !== preferred.year))) {
+  const url = new URL(location.href);
+  url.searchParams.set('book',preferred.id);
+  url.hash = preferred.year;
+  history.replaceState(history.state,'',url);
+}
+filter(preferred);
+if (preferred === current) {
   current.button.classList.add('inspecting');
   current.button.scrollIntoView({block:'nearest'});
 }
